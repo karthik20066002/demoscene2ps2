@@ -41,7 +41,13 @@ void vm(float *program, int program_length, retstruct* values,int *canvas) {
                 term--;
                 printf("%f\n",stack[sp]);
                 printf("job well done. terminating.\n");
-                values->retcode = 0;
+                if (values->retcode > 1) {} 
+                else if (values->retcode == 0){
+                    values->retcode = 0;
+                }
+                else {
+                    values->retcode = 1;
+                }
                 values->retlen = sp;
                 *values->retarray = *stack;
 
@@ -51,9 +57,9 @@ void vm(float *program, int program_length, retstruct* values,int *canvas) {
                     float b = stack[sp--];
                     float g = stack[sp--];
                     float r = stack[sp--];
-                    float y = stack[sp--];
-                    float x = stack[sp--];
-                    float (*draw_func)(int* ,float, float, float, float, float) = pencil;
+                    int y = stack[sp--];
+                    int x = stack[sp--];
+                    float (*draw_func)(int* ,int, int, float, float, float) = pencil;
                     values->retcode = draw_func(canvas,x, y, r, g, b);
 
                 }

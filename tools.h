@@ -1,12 +1,13 @@
 #ifndef TOOLS_H
 #define TOOLS_H
 
-static inline float pencil(int* canvas,float x, float y, float r, float g, float b){
-    int dp = x*64*3 +y;
+#include <stdio.h>
+static inline float pencil(int* canvas,int x, int y, float r, float g, float b){
+    int dp = y*64*3 +x*3;
     canvas[dp++] = r;
     canvas[dp++] = g;
     canvas[dp++] = b;
-    printf("drawing pixel at %f,%f with color %f,%f,%f\n",x,y,r,g,b);
+    printf("drawing pixel at %d,%d with color %f,%f,%f\n",x,y,r,g,b);
     return 7.0;
 }
 
