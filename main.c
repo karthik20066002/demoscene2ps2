@@ -1,5 +1,6 @@
 #include "vm.h"
 #include <stdio.h>
+#include "ppm.h"
 //This is supposed to be the bytecode VM
 
 int canvas[64*64*3];
@@ -18,6 +19,7 @@ int main() {
 };
     vm(program, 14, &r1,canvas);
     printf("return code is %d, returns values are %f\n",r1.retcode,*retarray1);
-    
+    write_ppm_plain("output.ppm", 64, 64, canvas);
+
 }
 
