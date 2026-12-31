@@ -1,9 +1,10 @@
 #include "vm.h"
+#include <stdint.h>
 #include <stdio.h>
 #include "ppm.h"
 //This is supposed to be the bytecode VM
 
-int canvas[64*64*3];
+uint8_t canvas[64*64*3];
 int main() {
     float retarray1[100];
     retstruct r1 = {1,100,retarray1};

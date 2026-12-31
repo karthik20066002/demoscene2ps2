@@ -1,6 +1,7 @@
 #include "vm.h"
 #include "tools.h"
-void vm(float *program, int program_length, retstruct* values,int *canvas) {
+#include <stdint.h>
+void vm(float *program, int program_length, retstruct* values,uint8_t *canvas) {
     int opcode;
     float stack[100];
     int sp = -1;
@@ -59,7 +60,7 @@ void vm(float *program, int program_length, retstruct* values,int *canvas) {
                     float r = stack[sp--];
                     int y = stack[sp--];
                     int x = stack[sp--];
-                    float (*draw_func)(int* ,int, int, float, float, float) = pencil;
+                    float (*draw_func)(uint8_t* ,int, int, float, float, float) = pencil;
                     values->retcode = draw_func(canvas,x, y, r, g, b);
 
                 }

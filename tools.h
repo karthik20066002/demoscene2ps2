@@ -1,8 +1,9 @@
 #ifndef TOOLS_H
 #define TOOLS_H
 
+#include <stdint.h>
 #include <stdio.h>
-static inline float pencil(int* canvas,int x, int y, float r, float g, float b){
+static inline float pencil(uint8_t* canvas,int x, int y, float r, float g, float b){
     int dp = y*64*3 +x*3;
     canvas[dp++] = r;
     canvas[dp++] = g;

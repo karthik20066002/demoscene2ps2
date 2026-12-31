@@ -2,6 +2,7 @@
 #define VM_H
 
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 
 enum opcodes{
@@ -23,6 +24,6 @@ typedef struct {
     int retlen;
     float* retarray;
 } retstruct;
-void vm(float *program, int program_length, retstruct *values,int* canvas);
+void vm(float *program, int program_length, retstruct *values,uint8_t* canvas);
 
 #endif // VM_H
